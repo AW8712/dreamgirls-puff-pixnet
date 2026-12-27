@@ -415,8 +415,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')zoom.classLi
  tb.onclick=()=>sheet.scrollTo({top:sheet.scrollHeight,behavior:'smooth'});
  function go(dir){const list=(curList&&curList.includes(cur))?curList:POSTS;const n=list[list.indexOf(cur)+dir];if(n){openPost(n);sheet.scrollTop=0;}}
  let sx=0,sy=0,atBottom=false;
- content.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
- content.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ modal.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ modal.addEventListener('touchend',e=>{if(e.target.closest&&e.target.closest('#imgwrap'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);},{passive:true});
  const hint=document.getElementById('nextHint');
  function nextTitle(){const list=(curList&&curList.includes(cur))?curList:POSTS;const n=list[list.indexOf(cur)+1];return n?n.title||'':null;}
