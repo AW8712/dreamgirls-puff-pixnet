@@ -1,4 +1,4 @@
-# DreamGirls郭雪芙 痞客邦Pixnet備份
+# DreamGirls郭雪芙 痞客邦Pixnet備份站
 
 https://aw8712.github.io/dreamgirls-puff-pixnet/
 
