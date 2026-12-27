@@ -342,7 +342,6 @@ document.getElementById('avaOld').onclick=()=>{avaOrder='old';document.getElemen
 document.getElementById('avaNew').onclick=()=>{avaOrder='new';document.getElementById('avaNew').classList.add('on');document.getElementById('avaOld').classList.remove('on');avaRender();};
 function avaCloseM(){document.getElementById('avaModal').classList.remove('open');document.body.style.overflow='';}
 function avaOpenM(){document.getElementById('avaModal').classList.add('open');document.body.style.overflow='hidden';}
-document.getElementById('avaRing').addEventListener('click',avaOpenM);
 document.getElementById('avaRing').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();avaOpenM();}});
 document.getElementById('avaClose').onclick=avaCloseM;
 document.getElementById('avaModal').addEventListener('click',e=>{if(e.target.id==='avaModal')avaCloseM();});
