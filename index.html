@@ -424,9 +424,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')zoom.classLi
  pc.innerHTML='<span id="pcHint"></span>';
  modal.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;atBottom=sheet.scrollTop+sheet.clientHeight>=sheet.scrollHeight-4;atTop=sheet.scrollTop<=0;},{passive:true});
  modal.addEventListener('touchmove',e=>{if(!atTop)return;const dy=e.touches[0].clientY-sy;if(dy>10){e.preventDefault();
-   pc.style.display='flex';document.getElementById('pcHint').textContent=dy>150?'放開重新整理':'看上一篇（再往下拉重新整理）';}},{passive:false});
+   pc.style.display='flex';document.getElementById('pcHint').textContent=dy>230?'放開重新整理':'看上一篇（再往下拉重新整理）';}},{passive:false});
  modal.addEventListener('touchend',e=>{pc.style.display='none';if(!atTop)return;const dy=e.changedTouches[0].clientY-sy;
-   if(dy>150)location.reload();else if(dy>70)go(-1);},{passive:true});
+   if(dy>230)location.reload();else if(dy>70)go(-1);},{passive:true});
  function prevTitle(){const list=(curList&&curList.includes(cur))?curList:POSTS;const n=list[list.indexOf(cur)-1];return n?n.title||'':null;}
  modal.addEventListener('touchmove',e=>{if(!atBottom)return;const dy=e.touches[0].clientY-sy;const t=nextTitle();
   if(dy<-10&&t){e.preventDefault();hint.textContent=(dy<-70?'放開看下一篇〈':'下一篇〈')+t+'〉';hint.style.transform='translateY('+Math.max(0,100+dy)+'%)';}
