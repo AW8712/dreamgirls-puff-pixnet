@@ -347,7 +347,7 @@ function avaRender(){
  let list=avaOrder==='old'?[...AVA_PHOTOS].reverse():AVA_PHOTOS;if(avaYear)list=list.filter(ph=>String(ph.date||'').startsWith(avaYear));
  list.forEach(ph=>{
   const b=document.createElement('button');b.type='button';b.dataset.key=ph.key;b.title=ph.title;
-  b.innerHTML='<img loading="lazy" src="'+esc(ph.src)+'" alt="" onerror="this.remove()"><div class="cap"><b>'+esc(ph.title)+'</b>'+esc((ph.date||'').replaceAll('-','.'))+'</div>';
+  b.innerHTML='<img loading="lazy" src="'+esc(ph.src)+'" alt="" onerror="this.remove()">';
   b.onclick=()=>{avaSet(ph.key);avaCloseM();};
   g.appendChild(b);
  });
