@@ -13339,8 +13339,17 @@
   "url": "https://o0955067850.pixnet.net/blog/posts/2022531448",
   "views": 11825,
   "comments": 54,
-  "image": null,
-  "images": [],
+  "image": "images/109-1.jpg",
+  "images": [
+   "images/109-1.jpg",
+   "images/109-2.jpg",
+   "images/109-3.jpg",
+   "images/109-4.jpg",
+   "images/109-5.jpg",
+   "images/109-6.jpg",
+   "images/109-7.jpg",
+   "images/109-8.jpg"
+  ],
   "body": [
    "11/20 工作後的我去找埃華 等他們試鏡",
    "可是超餓的~去買了魯味 狂吃",
@@ -13624,6 +13633,16 @@
     "date": "18年前",
     "text": "你外型超正的耶,對你印象蠻深的"
    }
+  ],
+  "images_original": [
+   "https://pimg.1px.tw/o0955067850/492995afd43e4.jpg",
+   "https://pimg.1px.tw/o0955067850/4929959dbf11f.jpg",
+   "https://pimg.1px.tw/o0955067850/49299602b6b46.jpg",
+   "https://pimg.1px.tw/o0955067850/49299588cd295.jpg",
+   "https://pimg.1px.tw/o0955067850/492996b003002.jpg",
+   "https://pimg.1px.tw/o0955067850/492997130aad9.jpg",
+   "https://pimg.1px.tw/o0955067850/4929974bab3c8.jpg",
+   "https://pimg.1px.tw/o0955067850/49299791ec3f5.jpg"
   ]
  },
  {
@@ -16021,15 +16040,19 @@
   "image": null,
   "images": [],
   "body": [
-   "我們之間沒有延伸的關係 沒有相互佔有的權利",
-   "只在黎明混著夜色時 才有淺淺重疊的片刻",
-   "白天和黑夜只交替沒交換 無法想像對方的世界",
-   "我們仍堅持各自等在原地 把彼此站成兩個世界",
-   "你永遠不懂我傷悲 像白天不懂夜的黑",
-   "像永恆燃燒的太陽 不懂那月亮的盈缺",
-   "你永遠不懂我傷悲 像白天不懂夜的黑",
+   "我們之間沒有延伸的關係　沒有相互佔有的權利",
+   "只在黎明混著夜色時　才有淺淺重疊的片刻",
+   "白天和黑夜只交替沒交換　無法想像對方的世界",
+   "我們仍堅持各自等在原地　把彼此站成兩個世界",
+   "你永遠不懂我傷悲　像白天不懂夜的黑",
+   "像永恆燃燒的太陽　不懂那月亮的盈缺",
+   "你永遠不懂我傷悲　像白天不懂夜的黑",
    "不懂那星星為何會墜跌",
-   "走在路上聽著這首歌 不知不覺..."
+   "走在路上聽著這首歌 不知不覺流著眼淚",
+   "是這首歌太動聽 還是自己難過",
+   "坐在車上明明沒什麼事",
+   "但是我的胸口好悶 悶到喘不過氣",
+   "好難受..."
   ],
   "fetch_error": "partial: article page extracted sidebar only; body from Additional Details Description (may be truncated)",
   "comments_list": [
