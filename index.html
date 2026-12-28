@@ -224,7 +224,7 @@ function openPost(p){const _h='#'+(POSTS.length-1-p.index);if(location.hash!==_h
  document.getElementById('postnav').innerHTML='<button id="postPrev" title="'+(pv?'上一篇：'+esc(pv.title||''):'沒有上一篇')+'"'+(pv?'':' disabled')+'>‹</button><button id="postNext" title="'+(nx?'下一篇：'+esc(nx.title||''):'沒有下一篇')+'"'+(nx?'':' disabled')+'>›</button>';
  if(pv)document.getElementById('postPrev').onclick=()=>{openPost(pv);document.getElementById('sheet').scrollTop=0;};
  if(nx)document.getElementById('postNext').onclick=()=>{openPost(nx);document.getElementById('sheet').scrollTop=0;};
- const body=(p.body&&p.body.length)?p.body.map(t=>'<p>'+esc(t).replace('夢 裡','<span style="font-size:1.7em;font-weight:700">夢</span> 裡').replace('連體嬰','<b>連體嬰</b>')+'</p>').join(''):'<p>（內文尚未抓到）</p>';
+ const body=(p.body&&p.body.length)?p.body.map(t=>'<p>'+esc(t).replace('夢 裡','<span style="font-size:1.7em;font-weight:700">夢</span> 裡').replace('連體嬰','<b>連體嬰</b>').replace(/([\u3040-\u30ff\u4e00-\u9fff‾〜～、。]+)(?=[\u4e00-\u9fff])/g,'<span style="font-size:1.35em">$1</span>')+'</p>').join(''):'<p>（內文尚未抓到）</p>';
  document.getElementById('content').innerHTML='<h2>'+esc(p.title||'（標題待補）')+'</h2>'
   +'<div class="meta">'+esc((p.date||'').replaceAll('-','.'))+' · 人氣 '+fmt(p.views)+' · 留言 '+fmt(p.comments)+'</div>'
   +body+(p.url?'<p class="src"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">原文連結</a></p>':'')
