@@ -480,7 +480,7 @@ function renderGrid(){
  grid.querySelectorAll('.alb-cell').forEach(c=>c.onclick=()=>openAlbum(c.dataset.id));
 }
 renderGrid();
-document.querySelector('.alb-iconrow').onclick=()=>{grid.classList.toggle('open');sort.classList.toggle('open')};
+
 document.getElementById('albOld').onclick=e=>{newest=false;renderGrid();e.target.classList.add('on');document.getElementById('albNew').classList.remove('on')};
 document.getElementById('albNew').onclick=e=>{newest=true;renderGrid();e.target.classList.add('on');document.getElementById('albOld').classList.remove('on')};
 const page=document.getElementById('albPage'),wall=document.getElementById('albWall'),videos=document.getElementById('albVideos');
