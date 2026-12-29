@@ -473,7 +473,7 @@ const ALBUM_DATA={"albums": [{"id": "214346149", "name": "作品", "count": 7}, 
 (function(){
 const grid=document.getElementById('albGrid'),sort=document.getElementById('albSort');
 let newest=false,curAlbum=null,curPhoto=0;
-function cover(a){return 'albums/photos/'+a.id+'-001.'+(ALBUM_DATA.ext[a.id+'-001']||'jpg')}
+function cover(a){return 'albums/thumbs/'+a.id+'-001.jpg'}
 function renderGrid(){
  const list=newest?[...ALBUM_DATA.albums].reverse():ALBUM_DATA.albums;
  grid.innerHTML=list.map(a=>'<button type="button" class="alb-cell" data-id="'+a.id+'"><img loading="lazy" src="'+cover(a)+'" alt="">'+a.name+'</button>').join('');
@@ -500,7 +500,7 @@ function openAlbum(id){
      const kk=curAlbum.id+'-'+String(i).padStart(3,'0');
      const k=kk+'.'+(ALBUM_DATA.ext[kk]||'jpg');
      const d=ALBUM_DATA.dupes[k];
-     h+='<button type="button" class="alb-ph" data-i="'+i+'"><img loading="lazy" src="'+photoPath(curAlbum,i)+'" alt="">'+(d?'<span class="alb-tag">在〈'+d.title+'〉出現過</span>':'')+'</button>';
+     h+='<button type="button" class="alb-ph" data-i="'+i+'"><img loading="lazy" src="albums/thumbs/'+kk+'.jpg" alt="">'+(d?'<span class="alb-tag">在〈'+d.title+'〉出現過</span>':'')+'</button>';
    }
    wall.innerHTML=h;
    wall.querySelectorAll('.alb-ph').forEach(c=>c.onclick=()=>openLb(+c.dataset.i));
