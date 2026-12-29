@@ -320,7 +320,7 @@ POSTS.forEach(p=>{(p.images||[]).forEach((u,i)=>AVA_PHOTOS.push({key:p.index+':'
  let h='';
  if(hist.length)h+='<div class="hist">那年今天（'+md+'）：'+hist.map(p=>'<button data-post="'+p.index+'">'+(now.getFullYear()- +String(p.date).slice(0,4))+' 年前〈'+esc(p.title)+'〉</button>').join(' · ')+'</div>';
  // month heat (simple) + month page
- h+='<div class="cal-head"><h3>月份</h3><div class="legend"><span>0</span><i class="g0"></i><i class="g1" title="1–3 篇"></i><i class="g2" title="4–6 篇"></i><i class="g3" title="7–9 篇"></i><i class="g4" title="10 篇以上"></i><span>10+</span></div></div>';
+ h+='<div class="cal-head"><div class="legend"><span>0</span><i class="g0"></i><i class="g1" title="1–3 篇"></i><i class="g2" title="4–6 篇"></i><i class="g3" title="7–9 篇"></i><i class="g4" title="10 篇以上"></i><span>10+</span></div></div>';
  for(let y=2011;y>=2007;y--){h+='<div class="cal-row"><div class="cal-y">'+y+'</div>';
   for(let m=1;m<=12;m++){const key=y+'-'+String(m).padStart(2,'0');const n=(byMonth[key]||[]).length;
    const lv=n===0?0:n<=3?1:n<=6?2:n<=9?3:4;
