@@ -150,7 +150,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 .alb-grid{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 6px;padding:8px 0 40px;max-width:935px;margin:0 auto}
 .alb-grid.open{display:grid}
 .alb-cell{min-width:0;text-align:center;font-size:11px;opacity:.85;cursor:pointer;background:none;border:none;color:inherit;padding:0;word-break:break-all}
-.alb-cell img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--main,#E88CA5);display:block;margin:0 auto 4px;background:#3a2a32}
+.alb-cell img{width:100%;aspect-ratio:3/2;border-radius:10px;object-fit:cover;display:block;margin:0 auto 4px;background:#3a2a32}
 .alb-page{position:fixed;inset:0;z-index:120;background:var(--bg,#FFF9F6);overflow-y:auto;display:none}
 .alb-page.open{display:block}
 .alb-head{position:sticky;top:0;background:var(--bg,#FFF9F6);display:flex;align-items:center;gap:10px;padding:14px 16px;z-index:2}
@@ -473,7 +473,7 @@ const ALBUM_DATA={"albums": [{"id": "214346149", "name": "作品", "count": 7}, 
 (function(){
 const grid=document.getElementById('albGrid'),sort=document.getElementById('albSort');
 let newest=false,curAlbum=null,curPhoto=0;
-function cover(a){return 'albums/thumbs/'+a.id+'-001.jpg'}
+function cover(a){return 'albums/covers/'+a.id+'.jpg'}
 function renderGrid(){
  const list=newest?[...ALBUM_DATA.albums].reverse():ALBUM_DATA.albums;
  grid.innerHTML=list.map(a=>'<button type="button" class="alb-cell" data-id="'+a.id+'"><img loading="lazy" src="'+cover(a)+'" alt="">'+a.name+'</button>').join('');
