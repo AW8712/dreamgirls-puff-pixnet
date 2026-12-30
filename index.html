@@ -85,6 +85,17 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 .ava-pick-grid img{width:100%;height:100%;object-fit:cover;display:block}
 .ava-pick-grid button.sel{outline:3px solid var(--main);outline-offset:-3px}
 .ava-pick-grid .cap{font-size:10px}
+.ava-src button{border:1px solid var(--border);background:var(--chip);color:var(--fg);border-radius:999px;padding:2px 12px;margin-left:6px;cursor:pointer;font-size:13px}
+.ava-src button.on{background:var(--main);color:var(--on-main);border-color:var(--main);font-weight:700}
+.ava-albbar{display:flex;align-items:center;gap:10px;padding:2px 12px 10px}
+.ava-albbar button{border:1px solid var(--border);background:var(--chip);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
+.ava-albbar span{font-size:13px;font-weight:600;word-break:break-all}
+.ava-alb-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px;padding:6px 12px 20px}
+.ava-alb-grid button.ava-alb-cell{aspect-ratio:auto;background:none;overflow:visible;text-align:center;color:var(--fg);font-size:11px;word-break:break-all;min-width:0}
+.ava-alb-cell img{width:100%;aspect-ratio:3/2;height:auto;border-radius:10px;object-fit:cover;display:block;margin:0 auto 4px;background:var(--cellbg)}
+.ava-alb-cell small{display:block;color:var(--muted);font-size:10px;margin-top:1px}
+.ava-alb-note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
+@media(max-width:560px){.ava-head{padding:16px 12px 10px}.ava-src button,.ava-sort button{padding:2px 8px;margin-left:4px}}
 .ava-head{padding:16px 20px 10px;font-size:16px;font-weight:600}
 .ava-head small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px}
 .spam-wrap{display:none}.spam-wrap.open{display:block}.comment.spam{opacity:.65}.comment .spamtag{display:inline-block;background:#999;color:#fff;font-size:11px;border-radius:99px;padding:1px 8px;margin-left:8px}.spam-toggle{border:0;background:none;color:var(--main);cursor:pointer;font-size:13px;padding:8px 0}
@@ -215,7 +226,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 </div></div>
 <div id="lightbox"><div id="lbWrap"><button id="lbClose">✕</button><button id="lbPrev">‹</button><img id="lbImg" alt=""><button id="lbNext">›</button></div><div id="lbPos"></div></div><div class="modal" id="avaModal"><div class="sheet">
 <button class="close" id="avaClose">✕</button>
-<div class="ava-head">選擇頭像 <span class="ava-sort"><button type="button" id="avaNew" class="on">最新</button><button type="button" id="avaOld">最舊</button></span></div>
+<div class="ava-head">選擇頭像 <span class="ava-src"><button type="button" id="avaSrcPost" class="on">文章</button><button type="button" id="avaSrcAlb">相簿</button></span><span class="ava-sort" id="avaSortWrap"><button type="button" id="avaNew" class="on">最新</button><button type="button" id="avaOld">最舊</button></span></div>
+<div class="ava-albbar" id="avaAlbBar" style="display:none"><button type="button" id="avaBack">← 返回相簿</button><span id="avaAlbTitle"></span></div>
 <div class="ava-years" id="avaYears"><button type="button" data-y="" class="on">全部 <small>208</small></button><button type="button" data-y="2011">2011 <small>28</small></button><button type="button" data-y="2010">2010 <small>104</small></button><button type="button" data-y="2009">2009 <small>33</small></button><button type="button" data-y="2008">2008 <small>39</small></button><button type="button" data-y="2007">2007 <small>4</small></button></div>
 <div class="ava-pick-grid" id="avaGrid"></div>
 </div></div>
@@ -374,16 +386,62 @@ POSTS.forEach(p=>{(p.images||[]).forEach((u,i)=>AVA_PHOTOS.push({key:p.index+':'
  chip.onclick=()=>{curMonth='';chip.classList.remove('open');render(curSort);};
 })();
 function avaDefault(){const top=[...POSTS].sort((a,b)=>(b.views||0)-(a.views||0)).find(p=>p.images&&p.images.length);return top?top.index+':0':(AVA_PHOTOS[0]&&AVA_PHOTOS[0].key)}
+function avaResolve(key){
+ if(key&&key.indexOf('alb:')===0){const rest=key.slice(4);if(/^\d+-\d{3}$/.test(rest))return{key:key,src:'albums/thumbs/'+rest+'.jpg'};}
+ return AVA_PHOTOS.find(x=>x.key===key);
+}
 function avaSet(key){
- const ph=AVA_PHOTOS.find(x=>x.key===key)||AVA_PHOTOS.find(x=>x.key===avaDefault());
+ const ph=avaResolve(key)||avaResolve(avaDefault());
  if(!ph)return;
  document.getElementById('ava').innerHTML='<img src="'+esc(ph.src)+'" alt="郭雪芙" onerror="this.parentNode.textContent=\'芙\'">';
  try{localStorage.setItem('guo-avatar',ph.key)}catch(e){}
  document.querySelectorAll('#avaGrid button').forEach(b=>b.classList.toggle('sel',b.dataset.key===ph.key));
 }
-let avaOrder='new',avaYear='';
+let avaOrder='new',avaYear='',avaSrc='post',avaAlbId=null;
+function avaSyncHead(){
+ document.getElementById('avaSrcPost').classList.toggle('on',avaSrc==='post');
+ document.getElementById('avaSrcAlb').classList.toggle('on',avaSrc==='alb');
+ document.getElementById('avaSortWrap').style.display=avaSrc==='post'?'':'none';
+ document.getElementById('avaYears').style.display=avaSrc==='post'?'':'none';
+ const bar=document.getElementById('avaAlbBar');
+ if(avaSrc==='alb'&&avaAlbId){
+  const a=ALBUM_DATA.albums.find(x=>x.id===avaAlbId);
+  document.getElementById('avaAlbTitle').textContent=a?(a.name+' · '+a.count+(a.id==='214346149'?' 部':' 張')):'';
+  bar.style.display='flex';
+ }else bar.style.display='none';
+}
+function avaMarkSel(){
+ let saved=null;try{saved=localStorage.getItem('guo-avatar')}catch(e){}
+ document.querySelectorAll('#avaGrid button').forEach(b=>b.classList.toggle('sel',!!saved&&b.dataset.key===saved));
+}
+function avaRenderAlbums(){
+ const g=document.getElementById('avaGrid');g.innerHTML='';g.className='ava-pick-grid ava-alb-grid';
+ ALBUM_DATA.albums.forEach(a=>{
+  const b=document.createElement('button');b.type='button';b.className='ava-alb-cell';b.title=a.name;
+  const cover=a.id==='214346149'?'albums/covers/'+a.id+'.jpg':'albums/thumbs/'+a.id+'-001.jpg';
+  b.innerHTML='<img loading="lazy" src="'+cover+'" alt="" onerror="this.removeAttribute(\'src\')">'+esc(a.name)+'<small>'+a.count+(a.id==='214346149'?' 部':' 張')+'</small>';
+  b.onclick=()=>{avaAlbId=a.id;avaRender();};
+  g.appendChild(b);
+ });
+}
+function avaRenderAlbPhotos(){
+ const g=document.getElementById('avaGrid');g.innerHTML='';g.className='ava-pick-grid';
+ const a=ALBUM_DATA.albums.find(x=>x.id===avaAlbId);
+ if(!a)return;
+ if(a.id==='214346149'){g.innerHTML='<div class="ava-alb-note">「作品」是影片，沒有照片可選頭像</div>';return;}
+ for(let i=1;i<=a.count;i++){
+  const seq=String(i).padStart(3,'0'),key='alb:'+a.id+'-'+seq;
+  const b=document.createElement('button');b.type='button';b.dataset.key=key;b.title=a.name+' '+seq;
+  b.innerHTML='<img loading="lazy" src="albums/thumbs/'+a.id+'-'+seq+'.jpg" alt="" onerror="this.remove()">';
+  b.onclick=()=>{avaSet(key);avaCloseM();};
+  g.appendChild(b);
+ }
+ avaMarkSel();
+}
 function avaRender(){
- const g=document.getElementById('avaGrid');g.innerHTML='';
+ avaSyncHead();
+ if(avaSrc==='alb'){if(avaAlbId)avaRenderAlbPhotos();else avaRenderAlbums();return;}
+ const g=document.getElementById('avaGrid');g.innerHTML='';g.className='ava-pick-grid';
  let list=avaOrder==='old'?[...AVA_PHOTOS].reverse():AVA_PHOTOS;if(avaYear)list=list.filter(ph=>String(ph.date||'').startsWith(avaYear));
  list.forEach(ph=>{
   const b=document.createElement('button');b.type='button';b.dataset.key=ph.key;b.title=ph.title;
@@ -398,6 +456,9 @@ avaRender();
 document.getElementById('avaOld').onclick=()=>{avaOrder='old';document.getElementById('avaOld').classList.add('on');document.getElementById('avaNew').classList.remove('on');avaRender();};
 document.getElementById('avaNew').onclick=()=>{avaOrder='new';document.getElementById('avaNew').classList.add('on');document.getElementById('avaOld').classList.remove('on');avaRender();};
 document.querySelectorAll('#avaYears button').forEach(b=>b.onclick=()=>{avaYear=b.dataset.y;document.querySelectorAll('#avaYears button').forEach(x=>x.classList.toggle('on',x===b));avaRender();});
+document.getElementById('avaSrcPost').onclick=()=>{avaSrc='post';avaRender();};
+document.getElementById('avaSrcAlb').onclick=()=>{avaSrc='alb';avaAlbId=null;avaRender();};
+document.getElementById('avaBack').onclick=()=>{avaAlbId=null;avaRender();};
 function avaCloseM(){document.getElementById('avaModal').classList.remove('open');document.body.style.overflow='';}
 function avaOpenM(){document.getElementById('avaModal').classList.add('open');document.body.style.overflow='hidden';}
 document.getElementById('avaRing').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();avaOpenM();}});
