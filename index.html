@@ -271,7 +271,7 @@ function openPost(p){const _h='#'+(POSTS.length-1-p.index);if(location.hash!==_h
  document.getElementById('sheet').scrollTop=0;
  modal.classList.add('open');highlightQ();document.body.style.overflow='hidden';
 }
-function closeM(){if(location.hash)history.pushState(null,'',location.pathname+location.search);document.getElementById('postnav').innerHTML='';modal.classList.remove('open');document.body.style.overflow='';}
+function closeM(){const _on=document.querySelector('#views button.on');const _th={grid:'#grid',cal:'#calendar',alb:'#albums'}[_on?_on.dataset.v:'grid'];if(location.hash!==_th)history.pushState(null,'',_th);document.getElementById('postnav').innerHTML='';modal.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('close').onclick=closeM;
 modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
@@ -316,9 +316,13 @@ POSTS.forEach(p=>{(p.images||[]).forEach((u,i)=>AVA_PHOTOS.push({key:p.index+':'
  POSTS.forEach(p=>{const d=String(p.date||'');if(!d)return;(byDate[d]=byDate[d]||[]).push(p);const m=d.slice(0,7);(byMonth[m]=byMonth[m]||[]).push(p)});
  const MILES=[['2007-09-29','第一篇'],['2011-03-22','Dream Girls 成軍記者會'],['2011-09-27','最後一篇〈感動萬分〉']];
  const mileSet=new Set(MILES.map(x=>x[0]));
- function show(v){document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  cal.classList.toggle('open',v==='cal');grid.style.display=v==='grid'?'':'none';['bar','imgs','replies','years','capCol'].forEach(id=>document.getElementById(id).style.display=v==='grid'?'':'none');document.getElementById('albGrid').classList.toggle('open',v==='alb');document.getElementById('albSort').classList.toggle('open',v==='alb');}
+ const TAB_HASH={grid:'#grid',cal:'#calendar',alb:'#albums'},HASH_TAB={'#grid':'grid','#calendar':'cal','#albums':'alb'};
+ function show(v,push){document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  cal.classList.toggle('open',v==='cal');grid.style.display=v==='grid'?'':'none';['bar','imgs','replies','years','capCol'].forEach(id=>document.getElementById(id).style.display=v==='grid'?'':'none');document.getElementById('albGrid').classList.toggle('open',v==='alb');document.getElementById('albSort').classList.toggle('open',v==='alb');
+  if(push!==false&&location.hash!==TAB_HASH[v])history.pushState(null,'',TAB_HASH[v]);}
  document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+ window.addEventListener('hashchange',()=>{const v=HASH_TAB[location.hash];if(v)show(v,false);else if(!location.hash)show('grid',false);});
+ if(HASH_TAB[location.hash])show(HASH_TAB[location.hash],false);
  // history today
  const now=new Date(),md=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
  const hist=POSTS.filter(p=>String(p.date||'').slice(5)===md);
