@@ -147,6 +147,9 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 .alb-sort button{border:1px solid var(--border);background:var(--chip);color:var(--fg);border-radius:99px;padding:3px 10px;font-size:11px;cursor:pointer}
 .alb-sort button.on{background:var(--main);color:var(--on-main);border-color:var(--main);font-weight:700}
 .alb-cnt{font-size:11px;opacity:.65;margin-left:4px}
+.alb-cover.alb-single{display:block;aspect-ratio:1}
+.alb-cover.alb-circle{border-radius:50%}
+.alb-mode{margin-left:auto;display:flex;gap:5px}
 .alb-grid{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 6px;padding:8px 0 40px;max-width:935px;margin:0 auto}
 .alb-grid.open{display:grid}
 .alb-cell{min-width:0;text-align:center;font-size:11px;opacity:.85;cursor:pointer;background:none;border:none;color:inherit;padding:0;word-break:break-all}
@@ -187,7 +190,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 </div>
 </header>
 <div class="bar" id="views"><button data-v="grid" class="on">九宮格</button><button data-v="cal">日曆</button><button data-v="alb">相簿</button></div>
-<div style="max-width:935px;margin:0 auto;padding:0 16px;box-sizing:border-box"><div class="alb-sort" id="albSort"><button type="button" id="albOld" class="on">最舊</button><button type="button" id="albNew">最新</button><span class="alb-cnt">20 本 · 1,477 張</span></div>
+<div style="max-width:935px;margin:0 auto;padding:0 16px;box-sizing:border-box"><div class="alb-sort" id="albSort"><button type="button" id="albOld" class="on">最舊</button><button type="button" id="albNew">最新</button><span class="alb-cnt">20 本 · 1,477 張</span><span class="alb-mode"><button type="button" data-m="collage">拼貼</button><button type="button" data-m="square">正方形</button><button type="button" data-m="circle">圓形</button></span></div>
 <div class="alb-grid" id="albGrid"></div>
 </div>
 <div class="cal" id="cal"></div>
@@ -473,13 +476,18 @@ const ALBUM_DATA={"albums": [{"id": "214346149", "name": "作品", "count": 7}, 
 (function(){
 const grid=document.getElementById('albGrid'),sort=document.getElementById('albSort');
 let newest=false,curAlbum=null,curPhoto=0;
+let coverMode='collage';try{coverMode=localStorage.getItem('guo-alb-cover')||'collage'}catch(e){}
+if(!['collage','square','circle'].includes(coverMode))coverMode='collage';
 function cover(a){return 'albums/covers/'+a.id+'.jpg'}
 function renderGrid(){
  const list=newest?[...ALBUM_DATA.albums].reverse():ALBUM_DATA.albums;
- grid.innerHTML=list.map(a=>'<button type="button" class="alb-cell" data-id="'+a.id+'"><span class="alb-cover"><span class="alb-big"><img loading="lazy" src="albums/thumbs/'+a.id+'-001.jpg" alt=""></span><span class="alb-sm"><img loading="lazy" src="albums/thumbs/'+a.id+'-002.jpg" alt=""></span><span class="alb-sm"><img loading="lazy" src="albums/thumbs/'+a.id+'-003.jpg" alt=""></span></span>'+a.name+'</button>').join('');
+ grid.innerHTML=list.map(a=>{const cov=coverMode==='collage'?'<span class="alb-cover"><span class="alb-big"><img loading="lazy" src="albums/thumbs/'+a.id+'-001.jpg" alt=""></span><span class="alb-sm"><img loading="lazy" src="albums/thumbs/'+a.id+'-002.jpg" alt=""></span><span class="alb-sm"><img loading="lazy" src="albums/thumbs/'+a.id+'-003.jpg" alt=""></span></span>':'<span class="alb-cover alb-single'+(coverMode==='circle'?' alb-circle':'')+'"><img loading="lazy" src="albums/thumbs/'+a.id+'-001.jpg" alt=""></span>';return '<button type="button" class="alb-cell" data-id="'+a.id+'">'+cov+a.name+'</button>'}).join('');
  grid.querySelectorAll('.alb-cell').forEach(c=>c.onclick=()=>openAlbum(c.dataset.id));
 }
 renderGrid();
+function syncModeBtns(){document.querySelectorAll('.alb-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===coverMode))}
+syncModeBtns();
+document.querySelectorAll('.alb-mode button').forEach(b=>b.onclick=()=>{coverMode=b.dataset.m;try{localStorage.setItem('guo-alb-cover',coverMode)}catch(e){}syncModeBtns();renderGrid()});
 
 document.getElementById('albOld').onclick=e=>{newest=false;renderGrid();e.target.classList.add('on');document.getElementById('albNew').classList.remove('on')};
 document.getElementById('albNew').onclick=e=>{newest=true;renderGrid();e.target.classList.add('on');document.getElementById('albOld').classList.remove('on')};
