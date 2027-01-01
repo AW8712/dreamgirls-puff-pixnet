@@ -184,7 +184,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 .alb-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .alb-tag{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 6px;border-radius:999px}
 .alb-videos{max-width:600px;margin:20px auto;padding:0 20px;line-height:2}
-#avaModal .ava-head{display:flex;align-items:center;gap:10px;padding-bottom:4px}
+#avaModal .ava-head{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:2px;position:relative;z-index:3}
 #avaModal .ava-src{display:inline-flex;gap:6px}
 #avaModal .ava-src button{width:48px;height:32px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center}
 #avaModal .ava-src button.on{background:#C95C82;color:#fff;border-color:#C95C82}
@@ -195,7 +195,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 #avaModal .ava-sort{float:none;margin:0 0 0 auto;display:inline-flex;gap:6px}
 #avaModal .ava-sort button{margin:0}
 #avaModal .ava-sort #avaSortToggle,#avaModal .ava-sort #avaAlbSortToggle{width:36px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-#avaModal .ava-albsortrow{display:flex;justify-content:flex-end;padding:2px 56px 0;transform:translateY(-32px);position:relative}
+#avaModal .ava-albsortrow{display:flex;justify-content:flex-end;padding:4px 10px 0;pointer-events:none}
+#avaModal .ava-albsortrow button{pointer-events:auto}
 #avaModal .ava-years .ava-sort{margin-right:-2px}
 #avaModal .ava-sort #avaSortToggle svg,#avaModal .ava-sort #avaAlbSortToggle svg{transition:transform .2s}
 #avaModal .ava-sort #avaSortToggle.old svg,#avaModal .ava-sort #avaAlbSortToggle.old svg{transform:rotate(180deg)}
