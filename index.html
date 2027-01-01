@@ -194,9 +194,10 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 #avaModal .ava-years>button.on,#avaModal .ava-sort button.on{background:var(--main);color:var(--on-main);border-color:var(--main)}
 #avaModal .ava-sort{float:none;margin:0 0 0 auto;display:inline-flex;gap:6px}
 #avaModal .ava-sort button{margin:0}
-#avaModal .ava-sort #avaSortToggle{width:36px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-#avaModal .ava-sort #avaSortToggle svg{transition:transform .2s}
-#avaModal .ava-sort #avaSortToggle.old svg{transform:rotate(180deg)}
+#avaModal .ava-sort #avaSortToggle,#avaModal .ava-sort #avaAlbSortToggle{width:36px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#avaModal .ava-head .ava-sort{margin-right:46px}
+#avaModal .ava-sort #avaSortToggle svg,#avaModal .ava-sort #avaAlbSortToggle svg{transition:transform .2s}
+#avaModal .ava-sort #avaSortToggle.old svg,#avaModal .ava-sort #avaAlbSortToggle.old svg{transform:rotate(180deg)}
 </style></head><body>
 <header class="profile">
 <div class="ava-ring" id="avaRing" role="button" tabindex="0" title="單擊放大，雙擊更換頭像"><div class="ava" id="ava">芙</div></div>
@@ -242,7 +243,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 </div></div>
 <div id="lightbox"><div id="lbWrap"><button id="lbClose">✕</button><button id="lbPrev">‹</button><img id="lbImg" alt=""><button id="lbNext">›</button></div><div id="lbPos"></div></div><div class="modal" id="avaModal"><div class="sheet">
 <button class="close" id="avaClose">✕</button>
-<div class="ava-head">選擇頭像 <span class="ava-src"><button type="button" id="avaSrcPost" class="on" title="貼文" aria-label="貼文"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20V9"/></svg></button><button type="button" id="avaSrcAlb" title="相簿" aria-label="相簿"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></svg></button></span></div>
+<div class="ava-head">選擇頭像 <span class="ava-src"><button type="button" id="avaSrcPost" class="on" title="貼文" aria-label="貼文"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20V9"/></svg></button><button type="button" id="avaSrcAlb" title="相簿" aria-label="相簿"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></svg></button></span><span class="ava-sort" id="avaAlbSortWrap" style="display:none"><button type="button" id="avaAlbSortToggle" class="on" title="目前最新優先，點一下切換最舊" aria-label="目前最新優先，點一下切換最舊"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4M7 4 3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/></svg></button></span></div>
 <div class="ava-albbar" id="avaAlbBar" style="display:none"><button type="button" id="avaBack">← 返回相簿</button><span id="avaAlbTitle"></span></div>
 <div class="ava-years" id="avaYears"><button type="button" data-y="" class="on">全部 <small>208</small></button><button type="button" data-y="2011">2011 <small>28</small></button><button type="button" data-y="2010">2010 <small>104</small></button><button type="button" data-y="2009">2009 <small>33</small></button><button type="button" data-y="2008">2008 <small>39</small></button><button type="button" data-y="2007">2007 <small>4</small></button><span class="ava-sort" id="avaSortWrap"><button type="button" id="avaSortToggle" class="on" title="目前最新優先，點一下切換最舊" aria-label="目前最新優先，點一下切換最舊"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4M7 4 3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/></svg></button></span></div>
 <div class="ava-pick-grid" id="avaGrid"></div>
@@ -416,12 +417,13 @@ function avaSet(key){
  try{localStorage.setItem('guo-avatar',ph.key)}catch(e){}
  document.querySelectorAll('#avaGrid button').forEach(b=>b.classList.toggle('sel',b.dataset.key===ph.key));
 }
-let avaOrder='new',avaYear='',avaSrc='post',avaAlbId=null;
+let avaOrder='new',avaAlbOrder='new',avaYear='',avaSrc='post',avaAlbId=null;
 function avaSyncHead(){
  document.getElementById('avaSrcPost').classList.toggle('on',avaSrc==='post');
  document.getElementById('avaSrcAlb').classList.toggle('on',avaSrc==='alb');
  document.getElementById('avaSortWrap').style.display=avaSrc==='post'?'':'none';
  document.getElementById('avaYears').style.display=avaSrc==='post'?'':'none';
+ document.getElementById('avaAlbSortWrap').style.display=(avaSrc==='alb'&&!avaAlbId)?'inline-flex':'none';
  const bar=document.getElementById('avaAlbBar');
  if(avaSrc==='alb'&&avaAlbId){
   const a=ALBUM_DATA.albums.find(x=>x.id===avaAlbId);
@@ -435,7 +437,8 @@ function avaMarkSel(){
 }
 function avaRenderAlbums(){
  const g=document.getElementById('avaGrid');g.innerHTML='';g.className='ava-pick-grid ava-alb-grid';
- ALBUM_DATA.albums.filter(a=>a.id!=='214346149').forEach(a=>{
+ const albList=ALBUM_DATA.albums.filter(a=>a.id!=='214346149');if(avaAlbOrder==='new')albList.reverse();
+ albList.forEach(a=>{
   const b=document.createElement('button');b.type='button';b.className='ava-alb-cell';b.title=a.name;
   const cover=a.id==='214346149'?'albums/covers/'+a.id+'.jpg':'albums/thumbs/'+a.id+'-001.jpg';
   b.innerHTML='<img loading="lazy" src="'+cover+'" alt="" onerror="this.removeAttribute(\'src\')">'+esc(a.name)+'<small>'+a.count+(a.id==='214346149'?' 部':' 張')+'</small>';
@@ -473,6 +476,7 @@ function avaRender(){
 }
 avaRender();
 document.getElementById('avaSortToggle').onclick=()=>{avaOrder=avaOrder==='new'?'old':'new';const b=document.getElementById('avaSortToggle');b.classList.toggle('old',avaOrder==='old');b.title=avaOrder==='new'?'目前最新優先，點一下切換最舊':'目前最舊優先，點一下切換最新';b.setAttribute('aria-label',b.title);avaRender();};
+document.getElementById('avaAlbSortToggle').onclick=()=>{avaAlbOrder=avaAlbOrder==='new'?'old':'new';const b=document.getElementById('avaAlbSortToggle');b.classList.toggle('old',avaAlbOrder==='old');b.title=avaAlbOrder==='new'?'目前最新優先，點一下切換最舊':'目前最舊優先，點一下切換最新';b.setAttribute('aria-label',b.title);avaRender();};
 document.querySelectorAll('#avaYears>button').forEach(b=>b.onclick=()=>{avaYear=b.dataset.y;document.querySelectorAll('#avaYears>button').forEach(x=>x.classList.toggle('on',x===b));avaRender();});
 document.getElementById('avaSrcPost').onclick=()=>{avaSrc='post';avaRender();};
 document.getElementById('avaSrcAlb').onclick=()=>{avaSrc='alb';avaAlbId=null;avaRender();};
