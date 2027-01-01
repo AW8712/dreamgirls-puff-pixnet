@@ -424,7 +424,8 @@ function avaSet(key){
  try{localStorage.setItem('guo-avatar',ph.key)}catch(e){}
  document.querySelectorAll('#avaGrid button').forEach(b=>b.classList.toggle('sel',b.dataset.key===ph.key));
 }
-let avaOrder='new',avaAlbOrder='new',avaYear='',avaSrc='post',avaAlbId=null;
+let avaOrder='new',avaAlbOrder='new',avaYear='',avaSrc='post',avaAlbId=null,avaHistPending=null;
+if(history.state&&history.state.guoAvaAlb)history.replaceState(null,'',location.href);
 function avaSyncHead(){
  document.getElementById('avaSrcPost').classList.toggle('on',avaSrc==='post');
  document.getElementById('avaSrcAlb').classList.toggle('on',avaSrc==='alb');
@@ -449,7 +450,7 @@ function avaRenderAlbums(){
   const b=document.createElement('button');b.type='button';b.className='ava-alb-cell';b.title=a.name;
   const cover=a.id==='214346149'?'albums/covers/'+a.id+'.jpg':'albums/thumbs/'+a.id+'-001.jpg';
   b.innerHTML='<img loading="lazy" src="'+cover+'" alt="" onerror="this.removeAttribute(\'src\')">'+esc(a.name)+'<small>'+a.count+(a.id==='214346149'?' 部':' 張')+'</small>';
-  b.onclick=()=>{avaAlbId=a.id;avaRender();};
+  b.onclick=()=>{avaAlbId=a.id;history.pushState({guoAvaAlb:a.id},'',location.href);avaRender();};
   g.appendChild(b);
  });
 }
@@ -485,10 +486,17 @@ avaRender();
 document.getElementById('avaSortToggle').onclick=()=>{avaOrder=avaOrder==='new'?'old':'new';const b=document.getElementById('avaSortToggle');b.classList.toggle('old',avaOrder==='old');b.title=avaOrder==='new'?'目前最新優先，點一下切換最舊':'目前最舊優先，點一下切換最新';b.setAttribute('aria-label',b.title);avaRender();};
 document.getElementById('avaAlbSortToggle').onclick=()=>{avaAlbOrder=avaAlbOrder==='new'?'old':'new';const b=document.getElementById('avaAlbSortToggle');b.classList.toggle('old',avaAlbOrder==='old');b.title=avaAlbOrder==='new'?'目前最新優先，點一下切換最舊':'目前最舊優先，點一下切換最新';b.setAttribute('aria-label',b.title);avaRender();};
 document.querySelectorAll('#avaYears>button').forEach(b=>b.onclick=()=>{avaYear=b.dataset.y;document.querySelectorAll('#avaYears>button').forEach(x=>x.classList.toggle('on',x===b));avaRender();});
-document.getElementById('avaSrcPost').onclick=()=>{avaSrc='post';avaRender();};
-document.getElementById('avaSrcAlb').onclick=()=>{avaSrc='alb';avaAlbId=null;avaRender();};
-document.getElementById('avaBack').onclick=()=>{avaAlbId=null;avaRender();};
-function avaCloseM(){document.getElementById('avaModal').classList.remove('open');document.body.style.overflow='';}
+function avaLeaveAlb(action){if(avaHistPending)return;if(history.state&&history.state.guoAvaAlb){avaHistPending=action;history.back();}else action();}
+document.getElementById('avaSrcPost').onclick=()=>avaLeaveAlb(()=>{avaSrc='post';avaAlbId=null;avaRender();});
+document.getElementById('avaSrcAlb').onclick=()=>avaLeaveAlb(()=>{avaSrc='alb';avaAlbId=null;avaRender();});
+document.getElementById('avaBack').onclick=()=>avaLeaveAlb(()=>{avaAlbId=null;avaRender();});
+function avaCloseM(){const m=document.getElementById('avaModal');if(m.classList.contains('open'))avaLeaveAlb(()=>{m.classList.remove('open');document.body.style.overflow='';});else{m.classList.remove('open');document.body.style.overflow='';}}
+window.addEventListener('popstate',e=>{
+ if(avaHistPending){const f=avaHistPending;avaHistPending=null;f();return;}
+ const id=e.state&&e.state.guoAvaAlb,open=document.getElementById('avaModal').classList.contains('open');
+ if(id){if(!open){history.replaceState(null,'',location.href);return;}avaSrc='alb';avaAlbId=id;avaRender();}
+ else if(open&&avaSrc==='alb'&&avaAlbId){avaAlbId=null;avaRender();}
+});
 function avaOpenM(){document.getElementById('avaModal').classList.add('open');document.body.style.overflow='hidden';}
 document.getElementById('avaRing').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();avaOpenM();}});
 document.getElementById('avaClose').onclick=avaCloseM;
@@ -589,9 +597,10 @@ document.querySelectorAll('.alb-mode button').forEach(b=>b.onclick=()=>{coverMod
 document.getElementById('albOld').onclick=e=>{newest=false;renderGrid();e.target.classList.add('on');document.getElementById('albNew').classList.remove('on')};
 document.getElementById('albNew').onclick=e=>{newest=true;renderGrid();e.target.classList.add('on');document.getElementById('albOld').classList.remove('on')};
 const page=document.getElementById('albPage'),wall=document.getElementById('albWall'),videos=document.getElementById('albVideos');
+if(history.state&&history.state.guoAlbPage)history.replaceState(null,'',location.href);
 const VIDEOS=['東元完美情侶篇','麥當勞_雙魚篇','可伶可俐試鏡篇','McCafe30','麥當勞 一品雞腿堡CF','普拿疼舒經熱飲',"MV-Jay's Dream（許仁杰-夢見-MV）"];
 function photoPath(a,i){const k=a.id+'-'+String(i).padStart(3,'0');return 'albums/photos/'+k+'.'+(ALBUM_DATA.ext[k]||'jpg')}
-function openAlbum(id){
+function openAlbum(id,fromHist){
  curAlbum=ALBUM_DATA.albums.find(a=>a.id===id);
  document.getElementById('albTitle').textContent=curAlbum.name;
  document.getElementById('albMeta').textContent=curAlbum.count+' 張';
@@ -610,9 +619,16 @@ function openAlbum(id){
    wall.innerHTML=h;
    wall.querySelectorAll('.alb-ph').forEach(c=>c.onclick=()=>openLb(+c.dataset.i));
  }
+ if(!fromHist)history.pushState({guoAlbPage:id},'',location.href);
  page.classList.add('open');page.scrollTop=0;
 }
-document.getElementById('albBack').onclick=()=>page.classList.remove('open');
+function closeAlbum(){page.classList.remove('open');const lb=document.getElementById('albLb');if(lb)lb.style.display='none';}
+document.getElementById('albBack').onclick=()=>{if(history.state&&history.state.guoAlbPage)history.back();else closeAlbum();};
+window.addEventListener('popstate',e=>{
+ const id=e.state&&e.state.guoAlbPage;
+ if(id){if(!page.classList.contains('open')||!curAlbum||curAlbum.id!==id)openAlbum(id,true);}
+ else if(page.classList.contains('open'))closeAlbum();
+});
 function openLb(i){
  curPhoto=i;
  let ov=document.getElementById('albLb');
