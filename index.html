@@ -184,7 +184,11 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 .alb-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .alb-tag{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 6px;border-radius:999px}
 .alb-videos{max-width:600px;margin:20px auto;padding:0 20px;line-height:2}
-#avaModal .ava-head{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:2px;position:relative;z-index:3}
+#avaModal .ava-head{display:flex;align-items:center;gap:10px;padding-top:16px;padding-bottom:2px;padding-right:56px;position:relative;z-index:3}
+#avaModal .sheet.ava-albmode .ava-head{padding-bottom:18px}
+#avaModal #avaAlbSortWrap{align-self:flex-end;margin-left:auto}
+#avaModal .ava-head{pointer-events:none}
+#avaModal .ava-head button{pointer-events:auto}
 #avaModal .ava-src{display:inline-flex;gap:6px}
 #avaModal .ava-src button{width:48px;height:32px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center}
 #avaModal .ava-src button.on{background:#C95C82;color:#fff;border-color:#C95C82}
@@ -195,8 +199,6 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 #avaModal .ava-sort{float:none;margin:0 0 0 auto;display:inline-flex;gap:6px}
 #avaModal .ava-sort button{margin:0}
 #avaModal .ava-sort #avaSortToggle,#avaModal .ava-sort #avaAlbSortToggle{width:36px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-#avaModal .ava-albsortrow{display:flex;justify-content:flex-end;padding:4px 10px 0;pointer-events:none}
-#avaModal .ava-albsortrow button{pointer-events:auto}
 #avaModal .ava-years .ava-sort{margin-right:-2px}
 #avaModal .ava-sort #avaSortToggle svg,#avaModal .ava-sort #avaAlbSortToggle svg{transition:transform .2s}
 #avaModal .ava-sort #avaSortToggle.old svg,#avaModal .ava-sort #avaAlbSortToggle.old svg{transform:rotate(180deg)}
@@ -245,8 +247,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 </div></div>
 <div id="lightbox"><div id="lbWrap"><button id="lbClose">✕</button><button id="lbPrev">‹</button><img id="lbImg" alt=""><button id="lbNext">›</button></div><div id="lbPos"></div></div><div class="modal" id="avaModal"><div class="sheet">
 <button class="close" id="avaClose">✕</button>
-<div class="ava-head">選擇頭像 <span class="ava-src"><button type="button" id="avaSrcPost" class="on" title="貼文" aria-label="貼文"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20V9"/></svg></button><button type="button" id="avaSrcAlb" title="相簿" aria-label="相簿"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></svg></button></span></div>
-<div class="ava-albsortrow" id="avaAlbSortRow" style="display:none"><span class="ava-sort" id="avaAlbSortWrap"><button type="button" id="avaAlbSortToggle" class="on" title="目前最新優先，點一下切換最舊" aria-label="目前最新優先，點一下切換最舊"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4M7 4 3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/></svg></button></span></div>
+<div class="ava-head">選擇頭像 <span class="ava-src"><button type="button" id="avaSrcPost" class="on" title="貼文" aria-label="貼文"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20V9"/></svg></button><button type="button" id="avaSrcAlb" title="相簿" aria-label="相簿"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></svg></button></span><span class="ava-sort" id="avaAlbSortWrap" style="display:none"><button type="button" id="avaAlbSortToggle" class="on" title="目前最新優先，點一下切換最舊" aria-label="目前最新優先，點一下切換最舊"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4M7 4 3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/></svg></button></span></div>
 <div class="ava-albbar" id="avaAlbBar" style="display:none"><button type="button" id="avaBack">← 返回相簿</button><span id="avaAlbTitle"></span></div>
 <div class="ava-years" id="avaYears"><button type="button" data-y="" class="on">全部 <small>208</small></button><button type="button" data-y="2011">2011 <small>28</small></button><button type="button" data-y="2010">2010 <small>104</small></button><button type="button" data-y="2009">2009 <small>33</small></button><button type="button" data-y="2008">2008 <small>39</small></button><button type="button" data-y="2007">2007 <small>4</small></button><span class="ava-sort" id="avaSortWrap"><button type="button" id="avaSortToggle" class="on" title="目前最新優先，點一下切換最舊" aria-label="目前最新優先，點一下切換最舊"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4M7 4 3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/></svg></button></span></div>
 <div class="ava-pick-grid" id="avaGrid"></div>
@@ -426,7 +427,7 @@ function avaSyncHead(){
  document.getElementById('avaSrcAlb').classList.toggle('on',avaSrc==='alb');
  document.getElementById('avaSortWrap').style.display=avaSrc==='post'?'':'none';
  document.getElementById('avaYears').style.display=avaSrc==='post'?'':'none';
- document.getElementById('avaAlbSortRow').style.display=(avaSrc==='alb'&&!avaAlbId)?'flex':'none';
+ document.getElementById('avaAlbSortWrap').style.display=(avaSrc==='alb'&&!avaAlbId)?'inline-flex':'none';document.querySelector('#avaModal .sheet').classList.toggle('ava-albmode',avaSrc==='alb'&&!avaAlbId);
  const bar=document.getElementById('avaAlbBar');
  if(avaSrc==='alb'&&avaAlbId){
   const a=ALBUM_DATA.albums.find(x=>x.id===avaAlbId);
