@@ -422,7 +422,7 @@ function avaMarkSel(){
 }
 function avaRenderAlbums(){
  const g=document.getElementById('avaGrid');g.innerHTML='';g.className='ava-pick-grid ava-alb-grid';
- ALBUM_DATA.albums.forEach(a=>{
+ ALBUM_DATA.albums.filter(a=>a.id!=='214346149').forEach(a=>{
   const b=document.createElement('button');b.type='button';b.className='ava-alb-cell';b.title=a.name;
   const cover=a.id==='214346149'?'albums/covers/'+a.id+'.jpg':'albums/thumbs/'+a.id+'-001.jpg';
   b.innerHTML='<img loading="lazy" src="'+cover+'" alt="" onerror="this.removeAttribute(\'src\')">'+esc(a.name)+'<small>'+a.count+(a.id==='214346149'?' 部':' 張')+'</small>';
