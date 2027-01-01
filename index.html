@@ -208,7 +208,7 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 #avaModal .ava-sort #avaSortToggle svg,#avaModal .ava-sort #avaAlbSortToggle svg{transition:transform .2s}
 #avaModal .ava-sort #avaSortToggle.old svg,#avaModal .ava-sort #avaAlbSortToggle.old svg{transform:rotate(180deg)}
 @media(max-width:820px){#avaModal .ava-years{display:grid;width:100%;box-sizing:border-box;grid-template-columns:repeat(5,auto) minmax(0,1fr);column-gap:4px;row-gap:6px;padding-right:12px;justify-content:stretch}#avaModal .ava-years>button:first-child{grid-column:1/-1;justify-self:start}#avaModal .ava-years>button{padding-left:7px;padding-right:7px}#avaModal .ava-years .ava-sort{position:static;justify-self:end;align-self:center;margin-left:auto}}
-@media(max-width:820px){.capcol{position:static}#searchWrap{position:absolute;top:104px;right:16px;margin:0;z-index:30}#searchBtn{width:38px;height:38px}}@media(max-width:600px){#searchWrap{top:96px}}
+@media(max-width:820px){.capcol{position:static}#views{position:relative}#views #searchWrap{position:static;margin-left:auto;margin-top:6px;z-index:30}#views #fltBtn{margin-left:8px!important}#views #searchWrap #q{height:26px;box-sizing:border-box}#searchBtn{width:36px;height:26px;padding:0;border-radius:99px;display:inline-flex;align-items:center;justify-content:center}#views #searchWrap.open #q{position:absolute;right:98px;top:11px;width:min(150px,42vw);padding:4px 12px;font-size:13px;margin-right:0;z-index:31}}
 </style></head><body>
 <header class="profile">
 <div class="ava-ring" id="avaRing" role="button" tabindex="0" title="單擊放大，雙擊更換頭像"><div class="ava" id="ava">芙</div></div>
@@ -342,6 +342,7 @@ document.getElementById('replyCnt').textContent=POSTS.filter(hasReply).length;
 function matchQ(p){const q=curQ.toLowerCase();if((p.title||'').toLowerCase().includes(q))return true;const b=Array.isArray(p.body)?p.body.join(' '):(p.body||'');if(b.toLowerCase().includes(q))return true;return (p.comments_list||[]).some(c=>((c.name||'')+' '+(c.text||'')).toLowerCase().includes(q));}
 document.getElementById('q').addEventListener('input',e=>{curQ=e.target.value.trim();render();});
 const sw=document.getElementById('searchWrap'),qin=document.getElementById('q');
+(function(){var views=document.getElementById('views'),fb=document.getElementById('fltBtn'),cap=document.getElementById('capCol'),mq=window.matchMedia('(max-width:820px)');function place(){if(mq.matches){if(sw.parentNode!==views)views.insertBefore(sw,fb);}else if(sw.parentNode!==cap)cap.appendChild(sw);}place();if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place);})();
 document.getElementById('searchBtn').addEventListener('click',()=>{if(sw.classList.contains('open')){qin.value='';curQ='';render();sw.classList.remove('open');}else{sw.classList.add('open');qin.focus();}});
 qin.addEventListener('keydown',e=>{if(e.key==='Escape'){qin.value='';curQ='';render();sw.classList.remove('open');}});
 qin.addEventListener('blur',()=>{if(!qin.value)sw.classList.remove('open');});
@@ -358,7 +359,7 @@ POSTS.forEach(p=>{(p.images||[]).forEach((u,i)=>AVA_PHOTOS.push({key:p.index+':'
  const MILES=[['2007-09-29','第一篇'],['2011-03-22','Dream Girls 成軍記者會'],['2011-09-27','最後一篇〈感動萬分〉']];
  const mileSet=new Set(MILES.map(x=>x[0]));
  const TAB_HASH={grid:'#grid',cal:'#calendar',alb:'#albums'},HASH_TAB={'#grid':'grid','#calendar':'cal','#albums':'alb'};
- function show(v,push){document.querySelectorAll('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));var fb=document.getElementById('fltBtn');if(fb)fb.style.display=v==='grid'?'':'none';
+ function show(v,push){document.querySelectorAll('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));var fb=document.getElementById('fltBtn');if(fb)fb.style.display=v==='grid'?'':'none';var sw2=document.getElementById('searchWrap');if(sw2)sw2.style.display=v==='grid'?'':'none';
   cal.classList.toggle('open',v==='cal');grid.style.display=v==='grid'?'':'none';['bar','imgs','replies','years','capCol'].forEach(id=>document.getElementById(id).style.display=v==='grid'?'':'none');document.getElementById('albGrid').classList.toggle('open',v==='alb');document.getElementById('albSort').classList.toggle('open',v==='alb');
   if(push!==false&&location.hash!==TAB_HASH[v])history.pushState(null,'',TAB_HASH[v]);}
  document.querySelectorAll('#views button[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
