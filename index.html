@@ -16,6 +16,8 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px}
 .cnt{font-size:11px;opacity:.75}
 .bar button{border:1px solid var(--border);background:var(--chip);color:var(--fg);border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer}
 .bar button.on{background:var(--main);color:var(--on-main);border-color:var(--main)}
+#views button[data-v].on{background:#C95C82;color:#fff;border-color:#C95C82}
+#imgs button[data-i=""],#replies button[data-r=""],#years button[data-y=""]{background:color-mix(in srgb,var(--main) 16%,var(--bg));color:var(--muted);border-color:transparent}
 #views button{width:48px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center}#fltBtn.on{background:var(--main);color:var(--on-main);border-color:var(--main)}body.flt-closed #bar,body.flt-closed #imgs,body.flt-closed #replies,body.flt-closed #years{display:none!important}body.flt-closed #capCol>button{display:none}
 .grid{max-width:935px;margin:0 auto;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 16px 40px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
